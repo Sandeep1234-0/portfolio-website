@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandeep Portfolio</title>
+<meta name="description" content="Modern responsive portfolio website using advanced CSS3, Grid, Flexbox and Dark Mode">
+<style>
+:root{
+--bg:#f5f7fb;
+--card:#ffffff;
+--text:#111827;
+--sub:#4b5563;
+--primary:#2563eb;
+--border:#dbe3ee;
+--shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.dark{
+--bg:#0f172a;
+--card:#1e293b;
+--text:#f8fafc;
+--sub:#cbd5e1;
+--primary:#38bdf8;
+--border:#334155;
+--shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:var(--bg);
+color:var(--text);
+transition:0.4s;
+line-height:1.6;
+}
+
+img{
+max-width:100%;
+display:block;
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+header{
+position:sticky;
+top:0;
+z-index:1000;
+background:var(--card);
+border-bottom:1px solid var(--border);
+}
+
+.navbar{
+max-width:1200px;
+margin:auto;
+padding:1rem;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:1.5rem;
+font-weight:bold;
+color:var(--primary);
+}
+
+nav ul{
+display:flex;
+gap:1rem;
+list-style:none;
+}
+
+nav a{
+padding:0.5rem 1rem;
+border-radius:8px;
+transition:0.3s;
+}
+
+nav a:hover{
+background:var(--primary);
+color:white;
+}
+
+.theme-btn{
+border:none;
+background:var(--primary);
+color:white;
+padding:0.7rem 1rem;
+border-radius:10px;
+cursor:pointer;
+font-size:1rem;
+}
+
+.hero{
+min-height:100vh;
+display:grid;
+grid-template-columns:1fr;
+gap:2rem;
+align-items:center;
+padding:3rem 1rem;
+max-width:1200px;
+margin:auto;
+}
+
+.hero-text{
+display:flex;
+flex-direction:column;
+gap:1rem;
+}
+
+.hero h1{
+font-size:3rem;
+}
+
+.hero p{
+color:var(--sub);
+font-size:1.1rem;
+}
+
+.btns{
+display:flex;
+gap:1rem;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:0.9rem 1.5rem;
+border-radius:10px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.primary{
+background:var(--primary);
+color:white;
+}
+
+.secondary{
+border:2px solid var(--primary);
+color:var(--primary);
+}
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+.hero-image{
+display:flex;
+justify-content:center;
+}
+
+.hero-image img{
+width:280px;
+height:280px;
+object-fit:cover;
+border-radius:50%;
+border:6px solid var(--primary);
+box-shadow:var(--shadow);
+}
+
+section{
+padding:5rem 1rem;
+}
+
+.section-title{
+text-align:center;
+font-size:2.5rem;
+margin-bottom:3rem;
+}
+
+.about-grid{
+max-width:1100px;
+margin:auto;
+display:grid;
+grid-template-columns:1fr;
+gap:2rem;
+}
+
+.card{
+background:var(--card);
+padding:2rem;
+border-radius:20px;
+box-shadow:var(--shadow);
+border:1px solid var(--border);
+}
+
+.card p{
+color:var(--sub);
+}
+
+.skills-grid{
+max-width:1100px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:1.5rem;
+}
+
+.skill{
+display:flex;
+flex-direction:column;
+gap:1rem;
+}
+
+.bar{
+height:10px;
+background:#cbd5e1;
+border-radius:20px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+background:var(--primary);
+}
+
+.projects-grid{
+max-width:1200px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:2rem;
+}
+
+.project img{
+border-radius:15px;
+margin-bottom:1rem;
+}
+
+.project h3{
+margin-bottom:0.5rem;
+}
+
+.project p{
+color:var(--sub);
+}
+
+.contact-container{
+max-width:800px;
+margin:auto;
+}
+
+form{
+display:flex;
+flex-direction:column;
+gap:1rem;
+}
+
+input,textarea{
+padding:1rem;
+border-radius:12px;
+border:1px solid var(--border);
+background:var(--bg);
+color:var(--text);
+font-size:1rem;
+outline:none;
+}
+
+textarea{
+min-height:150px;
+resize:none;
+}
+
+button.submit{
+padding:1rem;
+border:none;
+border-radius:12px;
+background:var(--primary);
+color:white;
+font-size:1rem;
+cursor:pointer;
+}
+
+footer{
+text-align:center;
+padding:2rem;
+background:var(--card);
+border-top:1px solid var(--border);
+margin-top:3rem;
+}
+
+@media(min-width:768px){
+
+.hero{
+grid-template-columns:1fr 1fr;
+}
+
+.about-grid{
+grid-template-columns:1fr 1fr;
+}
+
+.hero h1{
+font-size:4rem;
+}
+
+}
+
+@media(min-width:1024px){
+
+.navbar{
+padding:1rem 0;
+}
+
+.hero{
+padding:5rem 0;
+}
+
+section{
+padding:6rem 0;
+}
+
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="navbar">
+<div class="logo">Sandeep</div>
+
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<button class="theme-btn" onclick="toggleTheme()">🌙</button>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="hero-text">
+<h1>Hi, I'm Sandeep</h1>
+<p>Frontend Developer creating modern responsive websites with HTML5, CSS3, JavaScript, Grid and Flexbox.</p>
+
+<div class="btns">
+<a href="#projects" class="btn primary">View Projects</a>
+<a href="#contact" class="btn secondary">Hire Me</a>
+</div>
+</div>
+
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1000&auto=format&fit=crop" alt="Profile">
+</div>
+</section>
+
+<section id="about">
+<h2 class="section-title">About Me</h2>
+
+<div class="about-grid">
+<div class="card">
+<h3>Who I Am</h3>
+<p>I am a passionate web developer focused on creating responsive and visually attractive websites using modern frontend technologies.</p>
+</div>
+
+<div class="card">
+<h3>My Goal</h3>
+<p>To build scalable, user-friendly and accessible digital experiences that work flawlessly across all devices.</p>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<h2 class="section-title">Skills</h2>
+
+<div class="skills-grid">
+
+<div class="card skill">
+<h3>HTML5</h3>
+<div class="bar">
+<div class="fill" style="width:95%"></div>
+</div>
+</div>
+
+<div class="card skill">
+<h3>CSS3</h3>
+<div class="bar">
+<div class="fill" style="width:92%"></div>
+</div>
+</div>
+
+<div class="card skill">
+<h3>JavaScript</h3>
+<div class="bar">
+<div class="fill" style="width:88%"></div>
+</div>
+</div>
+
+<div class="card skill">
+<h3>Responsive Design</h3>
+<div class="bar">
+<div class="fill" style="width:94%"></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="projects">
+<h2 class="section-title">Projects</h2>
+
+<div class="projects-grid">
+
+<div class="card project">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Project">
+<h3>Portfolio Website</h3>
+<p>Responsive personal portfolio with advanced CSS Grid and Flexbox layout.</p>
+</div>
+
+<div class="card project">
+<img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="Project">
+<h3>Image Editor</h3>
+<p>Web-based image editing platform with advanced frontend features.</p>
+</div>
+
+<div class="card project">
+<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="Project">
+<h3>AI Website</h3>
+<p>Modern AI-powered application with responsive UI architecture.</p>
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Contact Me</h2>
+
+<div class="contact-container">
+<form>
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<textarea placeholder="Your Message"></textarea>
+<button class="submit">Send Message</button>
+</form>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 Sandeep Portfolio. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleTheme(){
+document.body.classList.toggle("dark")
+}
+</script>
+
+</body>
+</html>
